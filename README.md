@@ -74,7 +74,7 @@ python main.py train --checkpoint-interval 120 --fetch-interval 600
 python main.py train --max-steps 5000
 ~~~
 
-The defaults are intentionally modest for consumer hardware: 256-token context, 256 hidden dimensions, 6 Transformer layers, and batch size 16. Lower the batch size or block size if you run out of GPU memory. Increase them only when your hardware has room.
+The defaults are intentionally modest for consumer hardware: 256-token context, 256 hidden dimensions, 6 Transformer layers, and batch size 16. If you run out of GPU memory, lower the batch size on the next launch. The context size is part of the model architecture: to change it, use a new run directory (for example, --run-dir runs/smaller with --block-size 128).
 
 During training, the program downloads 5 more random articles every 10 minutes by default and adds their tokens to the training stream. It does not repeatedly rebuild the tokenizer.
 
