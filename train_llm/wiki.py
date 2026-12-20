@@ -62,7 +62,8 @@ def collect_random_articles(data_dir: Path, count: int, min_chars: int = 500) ->
             "formatversion": 2,
             "generator": "random",
             "grnnamespace": 0,
-            "grnlimit": min(50, max(10, remaining * 2)),
+            "grnlimit": 1,
+            "grnfilterredir": "nonredirects",
             "prop": "extracts",
             "explaintext": 1,
             "exsectionformat": "plain",
@@ -134,7 +135,9 @@ def collect_random_articles(data_dir: Path, count: int, min_chars: int = 500) ->
             saved += 1
             print(f"  [{saved}/{count}] {title}")
 
-        # Keep requests polite and avoid hammering the public API.
+        # Request one page per call: MediaWiki random generators choose a random
+        # starting page, then return a fixed sequence for larger limits.
+        # One-page requests therefore give us genuinely fresh random starts.
         time.sleep(0.25)
 
     session.close()
