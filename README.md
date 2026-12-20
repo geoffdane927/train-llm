@@ -26,7 +26,7 @@ Create a virtual environment:
 python -m venv .venv
 ~~~
 
-Windows:
+Windows: double-click setup.bat once to install dependencies. Then double-click train.bat to train, chat.bat to use the saved model, or start.bat for the interactive menu. For manual installation:
 
 ~~~bat
 .venv\Scripts\activate
