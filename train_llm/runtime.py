@@ -30,6 +30,8 @@ def chat(
     path = checkpoint_path(run_dir)
     model, checkpoint = load_model(path, device)
     tokenizer = load_tokenizer(run_dir / "tokenizer.json")
+    if tokenizer.get_vocab_size() != model.config["vocab_size"]:
+        raise RuntimeError("tokenizer.json does not match the saved model vocabulary.")
     eos_id = tokenizer.token_to_id("<|eos|>")
 
     print(
@@ -74,6 +76,8 @@ def chat(
         if user_text.casefold() == "/reload":
             model, checkpoint = load_model(path, device)
             tokenizer = load_tokenizer(run_dir / "tokenizer.json")
+            if tokenizer.get_vocab_size() != model.config["vocab_size"]:
+                raise RuntimeError("tokenizer.json does not match the saved model vocabulary.")
             eos_id = tokenizer.token_to_id("<|eos|>")
             history = ""
             print(f"Reloaded checkpoint at step {checkpoint.get('step', 0):,}.")
