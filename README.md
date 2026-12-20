@@ -122,6 +122,14 @@ python main.py chat
 
 This is a small from-scratch experiment, not retrieval-augmented generation. The model does not look up Wikipedia during chat; it only generates from patterns learned during training. More data and training generally help, but a small model trained on a limited random sample will not have the capabilities of a large pretrained LLM.
 
+## Run the model tests
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
+The tests check the Transformer output/loss, verify that future tokens cannot affect earlier predictions (causal attention), and exercise text generation.
+
 ## Wikipedia attribution
 
 The downloaded text is sourced from English Wikipedia. Wikipedia text is generally available under the Creative Commons Attribution-ShareAlike license (CC BY-SA), with article-specific attribution and history available from each stored source URL. TrainLLM records each article's title, page URL, retrieval timestamp, and license note in sources.jsonl. Review the current [Wikipedia reuse terms](https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content) before redistributing collected text or derived datasets. The code in this repository is separate from the downloaded article content.
