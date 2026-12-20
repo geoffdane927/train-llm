@@ -56,7 +56,7 @@ If CUDA is unavailable, the program still runs on CPU. For a CUDA-enabled PyTorc
 python main.py train
 ~~~
 
-On the first run it collects 30 random articles, creates the tokenizer, initializes a small Transformer, and begins training. It saves to:
+On the first run it collects 50 random articles, creates the tokenizer, initializes a small Transformer, and begins training. It saves to:
 
 - data/wikipedia/articles/ — article plaintext.
 - data/wikipedia/sources.jsonl — article title, URL, retrieval date, and license information.
