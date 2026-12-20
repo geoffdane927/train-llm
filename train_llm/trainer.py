@@ -95,6 +95,11 @@ def train(args, data_dir: Path, run_dir: Path) -> None:
             for group in optimizer.param_groups:
                 group["lr"] = args.learning_rate
 
+    if tokenizer.get_vocab_size() != model.config["vocab_size"]:
+        raise RuntimeError(
+            "The tokenizer vocabulary does not match the saved model. Restore the matching tokenizer.json."
+        )
+
     tokens = encode_corpus(tokenizer, articles_dir)
     training_data = torch.tensor(tokens, dtype=torch.long, device=device)
     step = int(checkpoint.get("step", 0))
@@ -118,6 +123,7 @@ def train(args, data_dir: Path, run_dir: Path) -> None:
     next_fetch_at = time.monotonic() + max(60, args.fetch_interval)
     window_losses: list[float] = []
     started_at = time.monotonic()
+    session_start_step = step
     model.train()
 
     try:
@@ -141,7 +147,7 @@ def train(args, data_dir: Path, run_dir: Path) -> None:
                 elapsed = max(0.001, time.monotonic() - started_at)
                 print(
                     f"step {step:,} | loss {last_loss:.4f} | "
-                    f"avg {average:.4f} | {step / elapsed:.2f} steps/s"
+                    f"avg {average:.4f} | {(step - session_start_step) / elapsed:.2f} steps/s"
                 )
                 window_losses.clear()
 
