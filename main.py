@@ -109,6 +109,8 @@ def run_command(args: argparse.Namespace) -> None:
             raise ValueError("--n-embd must be divisible by --n-head.")
         if args.checkpoint_interval < 1 or args.log_interval < 1 or args.fetch_interval < 1:
             raise ValueError("Intervals must be positive.")
+        if args.max_steps < 0:
+            raise ValueError("--max-steps must be 0 (unlimited) or a positive total step count.")
         if args.learning_rate <= 0 or not 0 <= args.dropout < 1:
             raise ValueError("Learning rate must be positive and dropout must be in [0, 1).")
         train(args, project_path(args.data_dir), project_path(args.run_dir))
