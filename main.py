@@ -36,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     train_parser = commands.add_parser("train", help="Collect articles and train or resume a model.")
     add_data_run_options(train_parser)
-    train_parser.add_argument("--initial-articles", type=int, default=30)
+    train_parser.add_argument("--initial-articles", type=int, default=50)
     train_parser.add_argument("--new-articles", type=int, default=5)
     train_parser.add_argument("--fetch-interval", type=int, default=600, help="Seconds between article refreshes.")
     train_parser.add_argument("--checkpoint-interval", type=int, default=120, help="Seconds between automatic saves.")
