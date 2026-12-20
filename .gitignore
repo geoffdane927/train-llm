@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env/
+data/wikipedia/articles/*.txt
+data/wikipedia/sources.jsonl
+runs/*/latest.pt
+runs/*/latest.pt.tmp
+runs/*/tokenizer.json
